@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.1](https://github.com/gravity-ui/table/compare/v2.0.0...v2.0.1) (2026-12-03)
+
+
+### Bug Fixes
+
+* configure trusted publishing ([#193](https://github.com/gravity-ui/table/issues/193)) ([082f931](https://github.com/gravity-ui/table/commit/082f931e18c1cdb418a39ab617bbe1e4389f9d3e))
+
 ## [2.0.0](https://github.com/gravity-ui/table/compare/v1.26.0...v2.0.0) (2026-11-09)
 
 
