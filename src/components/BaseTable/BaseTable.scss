@@ -57,8 +57,44 @@ $block: '.#{variables.$ns}table';
     }
 
     &__sort {
+        display: inline-flex;
+        align-items: baseline;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+
         cursor: pointer;
         user-select: none;
+    }
+
+    &__sort-label {
+        min-inline-size: 0;
+
+        &:not(:has(> *)) {
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__sort-indicator-container {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        // Give the centered indicator a text baseline to share with the first line of the label.
+        &::before {
+            inline-size: 0;
+            white-space: pre;
+            content: ' ';
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    &__sort-label:not(:empty) + &__sort-indicator-container {
+        column-gap: 0.25em;
     }
 
     &_with-row-virtualization {
