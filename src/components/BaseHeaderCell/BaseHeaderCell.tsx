@@ -61,6 +61,25 @@ export const BaseHeaderCell = React.forwardRef(
 
         const rowSpan = header.isPlaceholder ? header.getLeafHeaders().length : 1;
 
+        const renderIndicator = () => {
+            const props = {header, className: b('sort-indicator', sortIndicatorClassName)};
+            const indicator = renderSortIndicator ? (
+                renderSortIndicator(props)
+            ) : (
+                <BaseSortIndicator {...props} />
+            );
+
+            if (indicator === null || indicator === undefined || typeof indicator === 'boolean') {
+                return null;
+            }
+
+            return (
+                <span className={b('sort-indicator-container')}>
+                    <span className={b('sort-indicator-content')}>{indicator}</span>
+                </span>
+            );
+        };
+
         const renderContent = () => {
             if (renderHeaderCellContent) {
                 return renderHeaderCellContent({
@@ -72,18 +91,10 @@ export const BaseHeaderCell = React.forwardRef(
                 <React.Fragment>
                     {header.column.getCanSort() ? (
                         <BaseSort header={header}>
-                            {flexRender(header.column.columnDef.header, header.getContext())}{' '}
-                            {renderSortIndicator ? (
-                                renderSortIndicator({
-                                    className: b('sort-indicator', sortIndicatorClassName),
-                                    header,
-                                })
-                            ) : (
-                                <BaseSortIndicator
-                                    className={b('sort-indicator', sortIndicatorClassName)}
-                                    header={header}
-                                />
-                            )}
+                            <span className={b('sort-label')}>
+                                {flexRender(header.column.columnDef.header, header.getContext())}
+                            </span>
+                            {renderIndicator()}
                         </BaseSort>
                     ) : (
                         flexRender(header.column.columnDef.header, header.getContext())

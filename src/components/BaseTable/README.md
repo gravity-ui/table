@@ -58,6 +58,26 @@ return <BaseTable table={table} />;
 | withFooter (`= false`)      | Determines whether the `<tfoot>` element should be rendered                                       | `boolean`                                                                                                                                                                                                      |
 | withHeader (`= true`)       | Determines whether the `<thead>` element should be rendered                                       | `boolean`                                                                                                                                                                                                      |
 
+### Sortable header labels
+
+Plain text and inline emphasis (`<strong>`, `<b>`, `<em>`, `<i>`) wrap by default.
+Set `white-space: nowrap` on a width-constrained header cell to show an ellipsis when the label is too long.
+If a custom header contains a control that needs the full column width, the sort indicator moves to the next line.
+For a custom header that can shrink, set `min-inline-size: 0` on `.gt-table__sort-label` for that column
+and apply ellipsis styles to the text box in your renderer.
+
+For example, give the outer `span` `display: block` and `position: relative` to anchor its
+`::after` tooltip. Give the inner `strong`
+`display: block`, `overflow: hidden`, `white-space: nowrap`, and `text-overflow: ellipsis`.
+
+```tsx
+header: () => (
+    <span className="usage-tooltip" data-tooltip="Total units consumed">
+        <strong className="usage-title">Consumption</strong>
+    </span>
+),
+```
+
 ### Adaptive virtualization
 
 `canDeferOffscreenCellContent` lets adaptive virtualization delay horizontally offscreen passive
