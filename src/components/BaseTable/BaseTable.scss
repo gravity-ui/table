@@ -1,6 +1,7 @@
 @use '../variables';
 
 $block: '.#{variables.$ns}table';
+$styled-cell: '.#{variables.$ns}styled-table__cell';
 
 #{$block} {
     border-spacing: 0;
@@ -30,28 +31,18 @@ $block: '.#{variables.$ns}table';
         }
     }
 
-    &__cell {
-        font-weight: normal;
-    }
-
-    &__header-cell,
-    &__footer-cell {
-        position: relative;
-
-        font-weight: 500;
-    }
-
     &__cell,
     &__header-cell,
     &__footer-cell {
         box-sizing: border-box;
-        padding: 0;
         height: inherit;
 
         text-align: start;
 
         &_pinned {
-            position: sticky;
+            --_--table-cell-pinned-position: sticky;
+
+            position: var(--_--table-cell-pinned-position);
             z-index: 1;
         }
     }
@@ -98,4 +89,31 @@ $block: '.#{variables.$ns}table';
             }
         }
     }
+}
+
+// Custom rows can apply Table's cellClassName directly to a td or th.
+// Keep cell defaults above single-tag resets, but below class-based customizations.
+tr > :is(td, th):where(#{$block}__cell, #{$styled-cell}),
+tr > :is(td, th):where(#{$block}__header-cell, #{$block}__footer-cell) {
+    // Each cell owns these values, including cells in nested tables.
+    --_--table-cell-padding-block: initial;
+    --_--table-cell-padding-inline: initial;
+    --_--table-cell-padding-inline-start: initial;
+    --_--table-cell-font-weight: initial;
+    --_--table-cell-pinned-position: initial;
+
+    padding-block: var(--_--table-cell-padding-block, 0);
+    padding-inline: var(--_--table-cell-padding-inline, 0);
+    padding-inline-start: var(
+        --_--table-cell-padding-inline-start,
+        var(--_--table-cell-padding-inline, 0)
+    );
+
+    font-weight: var(--_--table-cell-font-weight, normal);
+}
+
+tr > :is(td, th):where(#{$block}__header-cell, #{$block}__footer-cell) {
+    --_--table-cell-font-weight: 500;
+
+    position: var(--_--table-cell-pinned-position, relative);
 }
