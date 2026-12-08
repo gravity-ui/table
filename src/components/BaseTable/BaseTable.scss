@@ -48,8 +48,63 @@ $styled-cell: '.#{variables.$ns}styled-table__cell';
     }
 
     &__sort {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        min-inline-size: 0;
+        max-inline-size: 100%;
+
         cursor: pointer;
         user-select: none;
+    }
+
+    &__sort-label {
+        // Give the label the remaining width. Its minimum determines whether the indicator fits.
+        flex: 1 1 0;
+        max-inline-size: 100%;
+
+        // Clip plain text and inline emphasis. Custom headers own their layout.
+        &:where(:not(:has(:not(b, strong, i, em)))) {
+            min-inline-size: 0;
+            overflow: hidden;
+            overflow-wrap: anywhere;
+            text-overflow: ellipsis;
+        }
+    }
+
+    &__sort-indicator-container {
+        display: inline-flex;
+        align-items: center;
+        flex-shrink: 0;
+
+        // Give the centered indicator a text baseline to share with the first line of the label.
+        &::before {
+            inline-size: 0;
+            white-space: pre;
+            content: ' ';
+        }
+
+        &:not(:has(> :not(:empty))) {
+            display: none;
+        }
+    }
+
+    &__sort-label:not(:empty) + &__sort-indicator-container {
+        --_--sort-indicator-gap: 0.25em;
+    }
+
+    &__sort-indicator-content {
+        // The renderer's in-flow output shares one anonymous table cell. The leading cell
+        // adds one gutter only when that output exists. Cancel the two outside gutters.
+        display: table;
+        border-collapse: separate;
+        border-spacing: var(--_--sort-indicator-gap, 0px) 0;
+        margin-inline: calc(0px - var(--_--sort-indicator-gap, 0px));
+
+        &::before {
+            display: table-cell;
+            content: '';
+        }
     }
 
     &_with-row-virtualization {
