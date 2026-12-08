@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.0.2](https://github.com/gravity-ui/table/compare/v2.0.1...v2.0.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **BaseTable:** align sort indicators with the first header line ([#196](https://github.com/gravity-ui/table/issues/196)) ([111f38b](https://github.com/gravity-ui/table/commit/111f38b7583be57bbc82a469fdb95d9bf7aaae7d))
+* **Table:** make cell styles independent of CSS import order ([#195](https://github.com/gravity-ui/table/issues/195)) ([a8b1dee](https://github.com/gravity-ui/table/commit/a8b1dee11132a3109aad3727fedeea883117e602))
+
 ## [2.0.1](https://github.com/gravity-ui/table/compare/v2.0.0...v2.0.1) (2026-12-03)
 
 
