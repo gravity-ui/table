@@ -1,4 +1,3 @@
-@use '@gravity-ui/uikit/styles/mixins';
 @use '../variables';
 
 $block: '.#{variables.$ns}styled-table';
@@ -11,24 +10,32 @@ $block: '.#{variables.$ns}styled-table';
     }
 
     &__cell {
-        @include mixins.text-body-1();
+        --_--table-cell-font-weight: var(--g-text-body-font-weight);
+
+        font-family: var(--g-text-body-font-family);
+        font-size: var(--g-text-body-1-font-size);
+        line-height: var(--g-text-body-1-line-height);
     }
 
     &__header-cell {
-        @include mixins.text-subheader-1();
+        --_--table-cell-font-weight: var(--g-text-subheader-font-weight);
+
+        font-family: var(--g-text-subheader-font-family);
+        font-size: var(--g-text-subheader-1-font-size);
+        line-height: var(--g-text-subheader-1-line-height);
     }
 
     &_size {
         &_s {
             --_--cell-padding-bottom: 6px;
             --_--cell-padding-inline: var(--g-spacing-2);
-            --_--cell-padding: 7px var(--_--cell-padding-inline) var(--_--cell-padding-bottom);
+            --_--cell-padding-block: 7px var(--_--cell-padding-bottom);
         }
 
         &_m {
             --_--cell-padding-bottom: 10px;
             --_--cell-padding-inline: var(--g-spacing-2);
-            --_--cell-padding: 11px var(--_--cell-padding-inline) var(--_--cell-padding-bottom);
+            --_--cell-padding-block: 11px var(--_--cell-padding-bottom);
         }
     }
 
@@ -44,7 +51,8 @@ $block: '.#{variables.$ns}styled-table';
     &__cell,
     &__header-cell,
     &__footer-cell {
-        padding: var(--_--cell-padding);
+        --_--table-cell-padding-block: var(--_--cell-padding-block);
+        --_--table-cell-padding-inline: var(--_--cell-padding-inline);
 
         &_vertical-align {
             &_top {
@@ -90,8 +98,9 @@ $block: '.#{variables.$ns}styled-table';
         );
 
         &_with-nesting {
-            position: relative;
-            padding-inline-start: var(--_--inset);
+            --_--table-cell-padding-inline-start: var(--_--inset);
+
+            position: var(--_--table-cell-pinned-position, relative);
         }
 
         &_with-depth-indicators {
