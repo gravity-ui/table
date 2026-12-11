@@ -19,7 +19,7 @@ $styled-cell: '.#{variables.$ns}styled-table__cell';
         &_sticky {
             position: sticky;
             inset-block-start: 0;
-            z-index: 1;
+            z-index: 4;
         }
     }
 
@@ -27,7 +27,7 @@ $styled-cell: '.#{variables.$ns}styled-table__cell';
         &_sticky {
             position: sticky;
             inset-block-end: 0;
-            z-index: 1;
+            z-index: 4;
         }
     }
 
