@@ -43,6 +43,11 @@ export interface ColumnReorderingProviderProps<TData> {
     /** Pointer movement (in px) required before a drag starts. Keeps header clicks (e.g. sorting) working. Default: `8` */
     activationDistance?: number;
     /**
+     * Distance in pixels the leading edge must travel into a column before it becomes
+     * the drop target. Capped at the target column's width. Defaults to 0.
+     */
+    reorderThreshold?: number;
+    /**
      * Enables auto-scrolling of the nearest scrollable container while dragging near its edges.
      * Passed through to the dnd-kit `DndContext`. Default: `true`
      */

@@ -24,6 +24,7 @@ export interface TableDndScopeHandlers {
 export interface TableDndScopeConfig {
     type: ReorderType;
     activationDistance?: number;
+    reorderThreshold?: number;
     accessibility?: DndContextProps['accessibility'];
     modifiers?: Modifier[];
     autoScroll?: boolean;

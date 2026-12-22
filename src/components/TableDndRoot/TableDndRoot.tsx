@@ -84,6 +84,7 @@ export const TableDndRoot = ({scopes, children}: TableDndRootProps) => {
     );
 
     const columnScope = scopeList.find((scope) => scope.type === 'column');
+    const reorderThreshold = columnScope?.reorderThreshold;
     const rowScope = scopeList.find((scope) => scope.type === 'row');
     const activationDistance = columnScope?.activationDistance ?? rowScope?.activationDistance;
 
@@ -110,22 +111,27 @@ export const TableDndRoot = ({scopes, children}: TableDndRootProps) => {
     });
     const sensors = useSensors(pointerSensor, rowScope ? keyboardSensor : undefined);
 
-    const collisionDetection = React.useCallback<CollisionDetection>((args) => {
-        if (keyboardTargetRef.current === undefined) {
-            return tableCollisionDetection(args);
-        }
+    const collisionDetection = React.useCallback<CollisionDetection>(
+        (args) => {
+            if (keyboardTargetRef.current === undefined) {
+                return tableCollisionDetection(args, reorderThreshold);
+            }
 
-        const keyboardTarget = args.droppableContainers.find(
-            (container) => container.id === keyboardTargetRef.current && !container.disabled,
-        );
+            const keyboardTarget = args.droppableContainers.find(
+                (container) => container.id === keyboardTargetRef.current && !container.disabled,
+            );
 
-        // A tall row can overlap several targets equally. Keep the exact keyboard destination.
-        if (keyboardTarget) {
-            return [{id: keyboardTarget.id, data: {droppableContainer: keyboardTarget, value: 1}}];
-        }
+            // A tall row can overlap several targets equally. Keep the exact keyboard destination.
+            if (keyboardTarget) {
+                return [
+                    {id: keyboardTarget.id, data: {droppableContainer: keyboardTarget, value: 1}},
+                ];
+            }
 
-        return tableCollisionDetection(args);
-    }, []);
+            return tableCollisionDetection(args, reorderThreshold);
+        },
+        [reorderThreshold],
+    );
 
     const modifiers = React.useMemo(() => createMergedModifiers(scopeList), [scopeList]);
 

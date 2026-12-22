@@ -550,6 +550,8 @@ CSS API:
 
 To forbid reordering a specific column, set `enableColumnReordering: false` in its column definition. Placeholder (grouped) columns are not draggable. Use `activationDistance` (default `8`) to tune how far the pointer must move before a drag starts, which keeps header clicks (like sorting) working.
 
+Once dragging starts, `reorderThreshold` on `ColumnReorderingProvider` controls how far the leading edge of the dragged column must move into another column before it becomes the drop target. The default is `0` pixels, so the target changes immediately on entry. With `reorderThreshold={40}`, the edge must move 40 pixels into the target column or cross its full width if it is narrower.
+
 Pinned columns can be reordered too, but only among themselves: a column can be moved within the left-pinned group, the right-pinned group, or the center (non-pinned) group — it never crosses a pin boundary by dragging.
 
 ```tsx
