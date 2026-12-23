@@ -20,10 +20,7 @@ export async function testColumnReordering(page: TestRunnerPage) {
     await page.mouse.down();
     await page.mouse.move(x - 20, y, {steps: 5});
     await scroll.locator('th[data-dragging="true"]').waitFor();
-    await page.mouse.wheel(100, 0);
-    await page.waitForFunction(
-        () => document.querySelector('[data-qa="column-reordering-scroll"]')?.scrollLeft === 100,
-    );
+    await scroll.evaluate((element) => element.scrollTo({left: 100}));
     await page.mouse.move(x - 21, y);
     await page.mouse.up();
 
