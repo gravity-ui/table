@@ -107,6 +107,14 @@ export const HeavyTableWithTreeReorderingAndVirtualization: StoryObj<
 
 export const ColumnReordering: StoryObj<typeof ColumnReorderingStory> = {
     render: ColumnReorderingStory,
+    args: {reorderThreshold: 0},
+    argTypes: {reorderThreshold: {control: {type: 'number', min: 0}}},
+};
+
+export const ColumnReorderingWithThreshold: StoryObj<typeof ColumnReorderingStory> = {
+    ...ColumnReordering,
+    args: {reorderThreshold: 40},
+    tags: ['browser-regression'],
 };
 
 export const ColumnReorderingWithPinning: StoryObj<typeof ColumnReorderingWithPinningStory> = {

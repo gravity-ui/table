@@ -35,6 +35,7 @@ export const ColumnReorderingProvider = <TData,>({
     table,
     children,
     activationDistance = 8,
+    reorderThreshold = 0,
     autoScroll = true,
     dndModifiers,
     dragOverlayRowCount,
@@ -83,11 +84,12 @@ export const ColumnReorderingProvider = <TData,>({
         () => ({
             type: 'column' as const,
             activationDistance,
+            reorderThreshold,
             modifiers,
             autoScroll,
             handlers,
         }),
-        [activationDistance, autoScroll, handlers, modifiers],
+        [activationDistance, autoScroll, handlers, modifiers, reorderThreshold],
     );
 
     const content = (

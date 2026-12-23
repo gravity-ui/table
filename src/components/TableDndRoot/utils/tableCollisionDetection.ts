@@ -7,6 +7,7 @@ import {closestLeadingColumnEdge} from './closestLeadingColumnEdge';
 
 export function tableCollisionDetection(
     args: Parameters<CollisionDetection>[0],
+    reorderThreshold?: number,
 ): ReturnType<CollisionDetection> {
     const type = args.active.data.current?.reorderType;
     const columnGroup =
@@ -19,6 +20,6 @@ export function tableCollisionDetection(
     const filteredArgs = {...args, droppableContainers: containers};
 
     return type === REORDER_TYPE_COLUMN
-        ? closestLeadingColumnEdge(filteredArgs)
+        ? closestLeadingColumnEdge(filteredArgs, reorderThreshold)
         : rectIntersection(filteredArgs);
 }

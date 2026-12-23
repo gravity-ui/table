@@ -25,7 +25,7 @@ const columns: ColumnDef<Item>[] = [
 
 const data = generateData(30);
 
-export const ColumnReorderingStory = () => {
+export const ColumnReorderingStory = ({reorderThreshold}: {reorderThreshold?: number}) => {
     const table = useTable({
         columns,
         data,
@@ -35,9 +35,9 @@ export const ColumnReorderingStory = () => {
     });
 
     return (
-        <ColumnReorderingProvider table={table}>
-            <div style={{maxWidth: 600, overflow: 'auto'}}>
-                <BaseTable table={table} />
+        <ColumnReorderingProvider table={table} reorderThreshold={reorderThreshold}>
+            <div data-qa="column-reordering-scroll" style={{maxWidth: 600, overflow: 'auto'}}>
+                <BaseTable table={table} attributes={{style: {width: table.getTotalSize()}}} />
             </div>
         </ColumnReorderingProvider>
     );
